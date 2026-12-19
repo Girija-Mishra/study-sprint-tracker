@@ -1,0 +1,15 @@
+# Environment variables and secrets
+.env
+server/.env
+
+# Dependencies
+node_modules/
+client/node_modules/
+server/node_modules/
+
+# Code0 task records
+.code0/
+
+# Build files
+client/dist/
+code0/
