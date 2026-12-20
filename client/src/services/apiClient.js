@@ -1,3 +1,4 @@
+
 const API_BASE_URL = (
   import.meta.env?.VITE_API_URL || 'http://localhost:5000/api'
 ).replace(/\/$/, '')
@@ -24,7 +25,9 @@ export async function apiRequest(path, options = {}) {
     requireAuthentication = false,
     ...requestOptions
   } = options
+
   const requestHeaders = { ...headers }
+
   const requestBody =
     body === undefined
       ? undefined
@@ -36,12 +39,23 @@ export async function apiRequest(path, options = {}) {
     requestHeaders['Content-Type'] = 'application/json'
   }
 
-  const response = await fetch(`${API_BASE_URL}${path}`, {
-    ...requestOptions,
-    credentials: 'include',
-    headers: requestHeaders,
-    body: requestBody,
-  })
+  // Convert network failures into the existing ApiError class.
+  let response
+
+  try {
+    response = await fetch(`${API_BASE_URL}${path}`, {
+      ...requestOptions,
+      credentials: 'include',
+      headers: requestHeaders,
+      body: requestBody,
+    })
+  } catch {
+    throw new ApiError(
+      'Unable to connect to the server. Please check your connection.',
+      { status: 0, details: null },
+    )
+  }
+
   const result = await response.json().catch(() => null)
 
   if (!response.ok || result?.success === false) {
