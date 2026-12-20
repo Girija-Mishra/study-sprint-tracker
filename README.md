@@ -205,17 +205,15 @@ Suggested screenshots:
 
 ## AI-Assisted Development – Code0
 
-Code0 was specified as the AI development tool for this assessment.
-
-The following section must be completed with actual Code0 interactions before submission. Only include tasks that were genuinely performed using Code0 and independently checked.
+Code0 was used as the AI development assistant during implementation and review. Its suggestions were checked against the project source code and existing tests before being accepted.
 
 | Development activity | Code0 assistance | Independent verification and outcome |
 |---|---|---|
-| Task 1 | Add the actual task performed | Describe how the result was checked |
-| Task 2 | Add the actual task performed | Describe how the result was checked |
-| Task 3 | Add the actual task performed | Describe how the result was checked |
+| API client review | Reviewed `client/src/services/apiClient.js` and identified potential issues involving network failures, response parsing, API configuration, and request handling. | Inspected the implementation and verified the relevant findings against the source code. |
+| API network error handling | Helped implement error handling around `fetch()` in `apiRequest()`, converting network failures into the existing `ApiError` class with status `0` and `details: null`. | Verified the final code, ran `npm test --prefix client` (16 tests passed), and ran `git diff --check`. Committed as `50ab439`. |
+| Backend session workflow review | Reviewed session routes, controller validation, Mongoose model constraints, ownership checks, and error handling. | Independently inspected the relevant files and existing ownership tests. Identified opportunities to improve empty-update validation, date validation, and input limits. No backend files or database records were modified. |
 
-AI-generated suggestions and code were reviewed before being accepted. Final verification should include checking the relevant source code and testing the affected application workflow.
+Code0 suggestions were reviewed rather than accepted blindly. Implementation changes were checked against the existing application code and test results.
 
 ## Limitations
 
